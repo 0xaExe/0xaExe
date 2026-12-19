@@ -4,7 +4,6 @@
 <p align="center">
   <a href="https://www.linkedin.com/in/abdalla-mohamed-81b1b9349/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
   <a href="https://x.com/0xaExe"><img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white" /></a>
-  <a href="mailto:abdallamoe30@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" /></a>
 </p>
 
 ---
@@ -14,7 +13,6 @@
 - 🔍 Offensive-security practitioner focused on **web & API pentesting, Active Directory and bug bounty**
 - 🤖 Building **AI-assisted pentesting agents** for authorized recon, validation and reporting
 - 🎯 Working toward **OffSec OSAI** — attacking LLMs, agents, RAG and MCP surfaces
-- 🏢 Founder of **[Egypt Info Center](https://egyptinfocenter.com)** — software & digital services
 - 🛠️ I write small, sharp tools that save time during recon
 
 ### 🧰 Tools I built
