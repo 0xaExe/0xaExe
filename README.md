@@ -43,5 +43,3 @@
 </p>
 
 ---
-
-<p align="center"><i>All testing I do is authorized — in scope, with permission, reported responsibly.</i></p>
