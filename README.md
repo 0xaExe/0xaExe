@@ -12,7 +12,6 @@
 
 - 🔍 Offensive-security practitioner focused on **web & API pentesting, Active Directory and bug bounty**
 - 🤖 Building **AI-assisted pentesting agents** for authorized recon, validation and reporting
-- 🎯 Working toward **OffSec OSAI** — attacking LLMs, agents, RAG and MCP surfaces
 - 🛠️ I write small, sharp tools that save time during recon
 
 ### 🧰 Tools I built
