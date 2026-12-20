@@ -8,22 +8,21 @@
 
 ---
 
-### 🛡️ About me
+###  About me
 
-- 🔍 Offensive-security practitioner focused on **web & API pentesting, Active Directory and bug bounty**
-- 🤖 Building **AI-assisted pentesting agents** for authorized recon, validation and reporting
-- 🛠️ I write small, sharp tools that save time during recon
+-  Offensive-security practitioner focused on **web & API pentesting, Active Directory**
+-  Building **AI-assisted pentesting agents** for authorized recon, validation and reporting
+-  I write small, sharp tools that save time during recon
 
-### 🧰 Tools I built
+###  Tools I built
 
 | Tool | What it does |
 |---|---|
 | [**Dorki**](https://github.com/0xaExe/Dorki) | Old-school Google dorking from the terminal |
 | [**dumpi**](https://github.com/0xaExe/dumpi) | Checks leaked Google Maps API keys against multiple endpoints |
 | [**crazycurl**](https://github.com/0xaExe/crazycurl) | Pulls and sorts files from URL lists — even buried in noisy lines |
-| [**Syntex**](https://github.com/0xaExe/Syntex) | Hand-picked wordlists for fuzzing and discovery |
 
-### ⚔️ Arsenal
+###  Arsenal
 
 <p>
   <img src="https://img.shields.io/badge/Burp_Suite-FF6633?style=for-the-badge&logo=burp-suite&logoColor=white" />
