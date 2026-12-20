@@ -1,5 +1,5 @@
 <h1 align="center">Hey, I'm Abdalla 👋</h1>
-<h3 align="center">Penetration Tester · Bug Bounty Hunter · CTF Player</h3>
+<h3 align="center">Penetration Tester · CTF Player</h3>
 
 <p align="center">
   <a href="https://www.linkedin.com/in/abdalla-mohamed-81b1b9349/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
