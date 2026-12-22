@@ -15,8 +15,9 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 WIDTH = 846
 
-BG, PANEL, LINE = "#020703", "#06140b", "#1b5a33"
-GREEN, MID, DIM, TEXT, RED = "#3dff7c", "#17a34a", "#2f9e57", "#c4f7d3", "#ff4b4b"
+BG, PANEL, LINE = "#0d1117", "#131a1f", "#2b3d35"
+GREEN, MID, RED = "#7fc79a", "#3f7a58", "#c9736e"
+TEXT, DIM, WHITE, BLUE, AMBER = "#c3cad1", "#87919b", "#e2e7ec", "#86b3d9", "#d3b27a"
 
 # Used when a repo has no description on GitHub.
 DESCRIPTIONS = {
@@ -77,6 +78,7 @@ STYLE = (
 text{{font-family:STM,ui-monospace,Menlo,Consolas,monospace;font-size:14px;fill:{TEXT}}}
 .vt{{font-family:VT,STM,monospace}}
 .dim{{fill:{DIM}}} .hot{{fill:{GREEN}}} .red{{fill:{RED}}}
+.cmd{{fill:{WHITE}}} .name{{fill:{BLUE}}} .num{{fill:{AMBER}}}
 .led{{animation:blink 1.6s steps(2) infinite}}
 .cur{{animation:blink 1.1s steps(2) infinite}}
 .in{{animation:show .01s both}}
@@ -102,7 +104,7 @@ def window(width, height, command, body, css=""):
 <rect width="{width}" height="{height}" fill="{BG}"/>
 {body}
 <rect width="{width}" height="32" fill="{PANEL}"/><path d="M0 32.5H{width}" stroke="{LINE}"/>
-<text x="14" y="21"><tspan class="red">root@{USER}</tspan><tspan class="dim">:~#</tspan> <tspan class="hot">{escape(command)}</tspan></text>
+<text x="14" y="21"><tspan class="red">root@{USER}</tspan><tspan class="dim">:~#</tspan> <tspan class="cmd">{escape(command)}</tspan></text>
 <rect width="{width}" height="{height}" fill="url(#crt)"/>
 </g>
 <rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="6" fill="none" stroke="{LINE}"/>
@@ -137,7 +139,7 @@ def rain(rng):
         columns.append(
             f'<text class="hot" style="animation:rain {duration:.1f}s linear -{rng.uniform(0, duration):.1f}s infinite">{spans}</text>'
         )
-    return f'<g opacity=".3">{"".join(columns)}</g>'
+    return f'<g opacity=".16">{"".join(columns)}</g>'
 
 
 def longest_streak(days):
@@ -164,15 +166,15 @@ def activity_svg(calendar):
             y = origin[1] + i * week[1] + day["weekday"] * day_edge[1]
             count = day["contributionCount"]
             if not count:
-                floor.append(prism(x, y, tile(week), tile(day_edge), 2.5, "#0f3a20", "#082413", "#06190d"))
+                floor.append(prism(x, y, tile(week), tile(day_edge), 2.5, "#1c3027", "#14221c", "#111c17"))
                 continue
             height = 20 + 105 * math.sqrt(count / peak["contributionCount"])
-            block = prism(x, y, tile(week), tile(day_edge), height, "#b6ffd0", MID, "#0b5f2b")
+            block = prism(x, y, tile(week), tile(day_edge), height, "#b3d9c1", MID, "#2a523b")
             cx = x + (tile(week)[0] + tile(day_edge)[0]) / 2
             towers.append(
-                f'<ellipse cx="{cx:.1f}" cy="{y + 5:.1f}" rx="17" ry="9" fill="{GREEN}" opacity=".55" filter="url(#glow)"/>'
+                f'<ellipse cx="{cx:.1f}" cy="{y + 5:.1f}" rx="17" ry="9" fill="{GREEN}" opacity=".2" filter="url(#glow)"/>'
                 f'<g class="up" style="animation-delay:{0.3 + i * 0.02:.2f}s">{block}</g>'
-                f'<text class="vt hot in" x="{cx:.1f}" y="{y - height - 5:.1f}" text-anchor="middle" '
+                f'<text class="vt num in" x="{cx:.1f}" y="{y - height - 5:.1f}" text-anchor="middle" '
                 f'style="font-size:18px;animation-delay:{1.2 + i * 0.02:.2f}s">{count}</text>'
             )
         month = w["contributionDays"][0]["date"][5:7]
@@ -201,7 +203,7 @@ def activity_svg(calendar):
         (longest_streak(days), "longest streak, days"),
     ]
     readout = "".join(
-        f'<text class="vt hot" x="{24 + i * 215}" y="398" style="font-size:44px">{value}</text>'
+        f'<text class="vt num" x="{24 + i * 215}" y="398" style="font-size:44px">{value}</text>'
         f'<text class="dim" x="{24 + i * 215}" y="418" style="font-size:13px">{label}</text>'
         for i, (value, label) in enumerate(stats)
     )
@@ -212,10 +214,10 @@ def activity_svg(calendar):
 def rack(x, y, units):
     """An isometric server rack: one unit per doubling of the commit count."""
     u, v, height = (46, 15), (-34, 17), 13
-    parts = [f'<ellipse cx="{x + 6}" cy="{y + 18}" rx="50" ry="20" fill="{GREEN}" opacity=".3" filter="url(#glow)"/>']
+    parts = [f'<ellipse cx="{x + 6}" cy="{y + 18}" rx="50" ry="20" fill="{GREEN}" opacity=".1" filter="url(#glow)"/>']
     for i in range(units):
         base = y - i * (height + 3)
-        parts.append(prism(x, base, u, v, height, "#1d7a41", "#0a2e19", "#07200f"))
+        parts.append(prism(x, base, u, v, height, "#3a664d", "#1b2d24", "#15231c"))
         front = (x + v[0], base + v[1])
         slope = u[1] / u[0]
         for led in range(3):
@@ -265,7 +267,7 @@ def repo_svg(repo, wide):
         facts.append(f"{repo['stargazerCount']} stars")
 
     x = 128
-    body = [rack(54, 133, units), f'<text class="vt hot" x="{x}" y="70" style="font-size:29px">{escape(clip(repo["name"], 24))}</text>']
+    body = [rack(54, 133, units), f'<text class="vt name" x="{x}" y="70" style="font-size:29px">{escape(clip(repo["name"], 24))}</text>']
     for i, row in enumerate(wrap(description(repo), 35, 3)):
         body.append(f'<text x="{x}" y="{94 + i * 18}">{escape(row)}</text>')
     body.append(f'<text class="dim" x="{x}" y="163" style="font-size:13px">{escape("  |  ".join(facts))}</text>')
@@ -273,7 +275,7 @@ def repo_svg(repo, wide):
         body.append(f'<path d="M424.5 50V166" stroke="{LINE}"/><text class="dim" x="444" y="66" style="font-size:13px">git log --oneline</text>')
         for i, commit in enumerate(commits["nodes"][:4]):
             body.append(
-                f'<text x="444" y="{92 + i * 23}" style="font-size:13px"><tspan class="hot">{commit["abbreviatedOid"][:7]}</tspan> '
+                f'<text x="444" y="{92 + i * 23}" style="font-size:13px"><tspan class="num">{commit["abbreviatedOid"][:7]}</tspan> '
                 f'{escape(clip(commit["messageHeadline"], 44))}</text>'
             )
     return window(width, 180, f"cd {clip(repo['name'], 30)}", "".join(body))
@@ -286,7 +288,7 @@ def log_svg(repos):
     )[:8]
     rows = [
         f'<g class="in" style="animation-delay:{0.4 + i * 0.35:.2f}s"><text x="20" y="{62 + i * 25}"><tspan class="dim">{date[:10]}</tspan>'
-        f'<tspan class="hot" x="112">[{escape(clip(name, 22))}]</tspan><tspan x="312">{escape(clip(message, 66))}</tspan></text></g>'
+        f'<tspan class="name" x="112">[{escape(clip(name, 22))}]</tspan><tspan x="312">{escape(clip(message, 66))}</tspan></text></g>'
         for i, (date, name, message) in enumerate(commits)
     ]
     y = 62 + len(commits) * 25
