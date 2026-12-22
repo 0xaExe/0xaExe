@@ -28,6 +28,13 @@ DESCRIPTIONS = {
     "silabs-poc": "Proof of concept.",
 }
 
+TOOLS = {
+    "pentest": ["burp suite", "metasploit", "wireshark"],
+    "systems": ["kali", "parrot os", "linux"],
+    "languages": ["python", "go", "bash", "javascript"],
+    "workflow": ["docker", "git"],
+}
+
 QUERY = """
 query($login: String!) {
   user(login: $login) {
@@ -296,6 +303,18 @@ def log_svg(repos):
     return window(WIDTH, y + 16, "tail -f commits.log", "".join(rows))
 
 
+def tools_svg():
+    body = []
+    for i, (group, tools) in enumerate(TOOLS.items()):
+        x = 24 + i * 205
+        body.append(f'<text class="vt name" x="{x}" y="70" style="font-size:29px">{escape(group)}/</text>')
+        branches = "".join(f"M{x + 4} {95.5 + j * 25}h14" for j in range(len(tools)))
+        body.append(f'<path d="M{x + 4}.5 82V{96 + (len(tools) - 1) * 25}{branches}" fill="none" stroke="{MID}"/>')
+        for j, tool in enumerate(tools):
+            body.append(f'<text x="{x + 26}" y="{100 + j * 25}" style="font-size:16px">{escape(tool)}</text>')
+    return window(WIDTH, 96 + max(map(len, TOOLS.values())) * 25, "tree ~/tools", "".join(body))
+
+
 def repo_links(repos):
     links = []
     for i, repo in enumerate(repos):
@@ -312,6 +331,7 @@ def build(user):
         old.unlink()
     (ASSETS / "activity.svg").write_text(activity_svg(user["contributionsCollection"]["contributionCalendar"]))
     (ASSETS / "commits.svg").write_text(log_svg(repos))
+    (ASSETS / "tools.svg").write_text(tools_svg())
     for i, repo in enumerate(repos):
         (ASSETS / f"repo-{repo['name']}.svg").write_text(repo_svg(repo, i == 0 and len(repos) % 2))
     readme = ROOT / "README.md"

@@ -19,4 +19,4 @@
 
 ## `which tools`
 
-`burp suite` `metasploit` `wireshark` `kali` `parrot os` `docker` `python` `go` `bash` `javascript` `linux` `git`
+<img src="assets/tools.svg" width="100%" alt="Tools I use. Pentest: Burp Suite, Metasploit, Wireshark. Systems: Kali, Parrot OS, Linux. Languages: Python, Go, Bash, JavaScript. Workflow: Docker, Git." />
