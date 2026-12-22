@@ -1,44 +1,22 @@
-<h1 align="center">Hey, I'm Abdalla 👋</h1>
-<h3 align="center">Penetration Tester · CTF Player</h3>
+<img src="assets/activity.svg" width="100%" alt="3D view of my GitHub contributions over the last year" />
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/abdalla-mohamed-81b1b9349/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
-  <a href="https://x.com/0xaExe"><img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white" /></a>
-</p>
+**Abdalla**, penetration tester and CTF player. Web & API pentesting, Active Directory, and AI-assisted agents for authorized testing.
+[LinkedIn](https://www.linkedin.com/in/abdalla-mohamed-81b1b9349/) · [X @0xaExe](https://x.com/0xaExe)
 
----
+## `ls ~/repos`
 
-###  About me
+<!-- repos:start -->
+<a href="https://github.com/0xaExe/claude-pentest-agent"><img src="assets/repo-claude-pentest-agent.svg" width="100%" alt="claude-pentest-agent: Turns Claude Code into a scope-gated pentest operator: 54 subagents and a findings database." /></a>
+<a href="https://github.com/0xaExe/silabs-poc"><img src="assets/repo-silabs-poc.svg" width="49%" alt="silabs-poc: Proof of concept." /></a>
+<a href="https://github.com/0xaExe/Dorki"><img src="assets/repo-Dorki.svg" width="49%" alt="Dorki: Old-school Google dorking from the terminal." /></a>
+<a href="https://github.com/0xaExe/crazycurl"><img src="assets/repo-crazycurl.svg" width="49%" alt="crazycurl: Pulls and sorts files from URL lists, even buried in noisy lines." /></a>
+<a href="https://github.com/0xaExe/dumpi"><img src="assets/repo-dumpi.svg" width="49%" alt="dumpi: Checks leaked Google Maps API keys against multiple endpoints." /></a>
+<!-- repos:end -->
 
--  Offensive-security practitioner focused on **web & API pentesting, Active Directory**
--  Building **AI-assisted pentesting agents** for authorized recon, validation and reporting
--  I write small, sharp tools that save time during recon
+## `git log --all`
 
-###  Tools I built
+<img src="assets/commits.svg" width="100%" alt="Latest commits across my repos" />
 
-| Tool | What it does |
-|---|---|
-| [**Dorki**](https://github.com/0xaExe/Dorki) | Old-school Google dorking from the terminal |
-| [**dumpi**](https://github.com/0xaExe/dumpi) | Checks leaked Google Maps API keys against multiple endpoints |
-| [**crazycurl**](https://github.com/0xaExe/crazycurl) | Pulls and sorts files from URL lists — even buried in noisy lines |
+## `which tools`
 
-###  Arsenal
-
-<p>
-  <img src="https://img.shields.io/badge/Burp_Suite-FF6633?style=for-the-badge&logo=burp-suite&logoColor=white" />
-  <img src="https://img.shields.io/badge/Metasploit-008C8C?style=for-the-badge&logo=metasploit&logoColor=white" />
-  <img src="https://img.shields.io/badge/Wireshark-1679A7?style=for-the-badge&logo=wireshark&logoColor=white" />
-  <img src="https://img.shields.io/badge/Kali_Linux-557C94?style=for-the-badge&logo=kali-linux&logoColor=white" />
-  <img src="https://img.shields.io/badge/Parrot_OS-2E8E8F?style=for-the-badge&logo=parrot-security&logoColor=white" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
-</p>
-<p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white" />
-  <img src="https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnu-bash&logoColor=white" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
-  <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" />
-  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" />
-</p>
-
----
+`burp suite` `metasploit` `wireshark` `kali` `parrot os` `docker` `python` `go` `bash` `javascript` `linux` `git`
