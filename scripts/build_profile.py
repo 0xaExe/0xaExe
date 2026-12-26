@@ -20,22 +20,18 @@ TEXT, DIM, FAINT, WHITE, BLUE, AMBER = "#c3cad1", "#87919b", "#4a555e", "#e2e7ec
 CARD = [
     ("OS", "Windows, Kali, Parrot OS"),
     ("Uptime", "{uptime}"),
-    ("Host", "Egypt Info Center"),
     ("Kernel", "Penetration Tester"),
-    ("Education", "Helwan University, Faculty of Science"),
     None,
     ("Focus.Security", "Web & API, Active Directory"),
     ("Focus.AI", "Agents for authorized testing"),
-    ("Focus.Learning", "OffSec OSAI"),
     None,
     ("Languages.Programming", "Python, Go, Bash, JavaScript"),
-    ("Languages.Real", "Arabic, English"),
     ("Hobbies", "CTFs"),
 ]
 CONTACT = [
     ("LinkedIn", "abdalla-mohamed-81b1b9349"),
     ("X", "@0xaExe"),
-    ("TryHackMe", "abdallamoe30"),
+    ("TryHackMe", "Ex3cAbdalla"),
 ]
 # Left out of the line count: this repo is mostly generated, the other builds on 0xSteph/pentest-ai-agents.
 NOT_MY_LINES = {USER, "claude-pentest-agent"}
