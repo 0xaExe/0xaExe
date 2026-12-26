@@ -6,6 +6,7 @@ import os
 import random
 import re
 import urllib.request
+from datetime import date
 from html import escape
 from pathlib import Path
 
@@ -35,9 +36,35 @@ TOOLS = {
     "workflow": ["docker", "git"],
 }
 
+# Rows of the profile card; None draws an empty line.
+CARD = [
+    ("OS", "Windows, Kali, Parrot OS"),
+    ("Uptime", "{uptime}"),
+    ("Host", "Egypt Info Center"),
+    ("Kernel", "Penetration Tester"),
+    ("Education", "Helwan University, Faculty of Science"),
+    None,
+    ("Focus.Security", "Web & API, Active Directory"),
+    ("Focus.AI", "Agents for authorized testing"),
+    ("Focus.Learning", "OffSec OSAI"),
+    None,
+    ("Languages.Programming", "Python, Go, Bash, JavaScript"),
+    ("Languages.Real", "Arabic, English"),
+    ("Hobbies", "CTFs"),
+]
+CONTACT = [
+    ("LinkedIn", "abdalla-mohamed-81b1b9349"),
+    ("X", "@0xaExe"),
+    ("TryHackMe", "abdallamoe30"),
+]
+# Left out of the line count: this repo is mostly generated, the other builds on 0xSteph/pentest-ai-agents.
+NOT_MY_LINES = {USER, "claude-pentest-agent"}
+
 QUERY = """
 query($login: String!) {
   user(login: $login) {
+    id createdAt
+    followers { totalCount }
     contributionsCollection {
       contributionCalendar {
         totalContributions
@@ -60,17 +87,65 @@ query($login: String!) {
 """
 
 
-def fetch(token):
+LINES_QUERY = """
+query($login: String!, $repo: String!, $author: ID!, $after: String) {
+  repository(owner: $login, name: $repo) {
+    defaultBranchRef { target { ... on Commit { history(first: 100, after: $after, author: {id: $author}) {
+      totalCount
+      pageInfo { hasNextPage endCursor }
+      nodes { additions deletions parents { totalCount } }
+    } } } }
+  }
+}
+"""
+
+
+def graphql(token, query, **variables):
     request = urllib.request.Request(
         "https://api.github.com/graphql",
-        data=json.dumps({"query": QUERY, "variables": {"login": USER}}).encode(),
+        data=json.dumps({"query": query, "variables": {"login": USER, **variables}}).encode(),
         headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
     )
     with urllib.request.urlopen(request, timeout=30) as response:
         body = json.load(response)
     if "errors" in body:
         raise SystemExit(f"GitHub API error: {body['errors']}")
-    return body["data"]["user"]
+    return body["data"]
+
+
+def fetch(token):
+    user = graphql(token, QUERY)["user"]
+    repos = user["repositories"]["nodes"]
+    commits = added = deleted = 0
+    for repo in repos:
+        after, more = None, bool(repo["defaultBranchRef"])
+        while more:
+            data = graphql(token, LINES_QUERY, repo=repo["name"], author=user["id"], after=after)
+            page = data["repository"]["defaultBranchRef"]["target"]["history"]
+            commits += 0 if after else page["totalCount"]
+            if repo["name"] in NOT_MY_LINES:
+                break
+            own = [c for c in page["nodes"] if c["parents"]["totalCount"] < 2]  # a merge repeats its branch's lines
+            added += sum(c["additions"] for c in own)
+            deleted += sum(c["deletions"] for c in own)
+            after, more = page["pageInfo"]["endCursor"], page["pageInfo"]["hasNextPage"]
+    user["stats"] = {
+        "uptime": uptime(date.fromisoformat(user["createdAt"][:10]), date.today()),
+        "repos": len(repos),
+        "stars": sum(repo["stargazerCount"] for repo in repos),
+        "followers": user["followers"]["totalCount"],
+        "commits": commits,
+        "added": added,
+        "deleted": deleted,
+    }
+    return user
+
+
+def uptime(start, today):
+    months = (today.year - start.year) * 12 + today.month - start.month - (today.day < start.day)
+    years, months = divmod(months, 12)
+    parts = [f"{n} {unit}{'' if n == 1 else 's'}" for n, unit in ((years, "year"), (months, "month")) if n]
+    return f"{', '.join(parts) or 'less than a month'} on GitHub"
 
 
 def font_face(family, filename):
@@ -133,6 +208,52 @@ def prism(x, y, u, v, height, top, left, right):
         f'<polygon points="{points(b, c, up(c), up(b))}" fill="{right}"/>'
         f'<polygon points="{points(up(a), up(b), up(c), up(d))}" fill="{top}"/>'
     )
+
+
+def dotted(label, value, columns):
+    """`Label: ........ value`, padded to a fixed number of characters. Value is a list of (class, text)."""
+    dots = columns - len(label) - 3 - sum(len(text) for _, text in value)
+    spans = "".join(f'<tspan class="{css}">{escape(text)}</tspan>' for css, text in value)
+    return f'<tspan class="num">{escape(label)}</tspan>:<tspan class="faint"> {"." * dots} </tspan>{spans}'
+
+
+def card_svg(stats):
+    columns, x, step = 62, 358, 19
+    plain = lambda label, value, width=columns: dotted(label, [("name", str(value))], width)
+    pair = lambda left, right: f'{plain(*left, 34)}<tspan class="faint"> | </tspan>{plain(*right, columns - 37)}'
+    number = lambda key: f"{stats[key]:,}"
+
+    rows = [(f"abdalla@{USER}",)]  # a tuple is a section title
+    rows += [plain(row[0], row[1].format(**stats)) if row else "" for row in CARD]
+    rows += ["", ("Contact",)] + [plain(*row) for row in CONTACT]
+    rows += [
+        "",
+        ("GitHub Stats",),
+        pair(("Repos", number("repos")), ("Stars", number("stars"))),
+        pair(("Commits", number("commits")), ("Followers", number("followers"))),
+        dotted("Lines of Code", [
+            ("name", f"{stats['added'] - stats['deleted']:,}"), ("dim", " ( "), ("hot", f"{number('added')}++"),
+            ("dim", ", "), ("red", f"{number('deleted')}--"), ("dim", " )"),
+        ], columns),
+    ]
+    height = 62 + len(rows) * step
+    info = []
+    for i, row in enumerate(rows):
+        y = 62 + i * step
+        if isinstance(row, tuple):
+            start = x + (len(row[0]) + 1) * 7.56
+            info.append(f'<text class="cmd" x="{x}" y="{y}">{row[0]}</text><path d="M{start:.0f} {y - 4.5}H{WIDTH - 20}" stroke="#4a555e"/>')
+        elif row:
+            info.append(f'<text xml:space="preserve" x="{x}" y="{y}">{row}</text>')
+
+    art = (ROOT / "scripts/portrait.txt").read_text().splitlines()
+    top = 32 + (height - 32 - len(art) * 11) / 2 + 9
+    portrait = "".join(
+        f'<text xml:space="preserve" class="art in" x="22" y="{top + i * 11:.1f}" style="animation-delay:{i * 0.03:.2f}s">{escape(line)}</text>'
+        for i, line in enumerate(art) if line.strip()
+    )
+    css = f".art{{font-size:11px;fill:{TEXT}}} .faint{{fill:#4a555e}}"
+    return window(WIDTH, height, "neofetch", portrait + "".join(info), css)
 
 
 def rain(rng):
@@ -329,6 +450,7 @@ def build(user):
     ASSETS.mkdir(exist_ok=True)
     for old in ASSETS.glob("repo-*.svg"):
         old.unlink()
+    (ASSETS / "card.svg").write_text(card_svg(user["stats"]))
     (ASSETS / "activity.svg").write_text(activity_svg(user["contributionsCollection"]["contributionCalendar"]))
     (ASSETS / "commits.svg").write_text(log_svg(repos))
     (ASSETS / "tools.svg").write_text(tools_svg())
