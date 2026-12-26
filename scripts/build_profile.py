@@ -156,7 +156,7 @@ def card_svg(stats):
     pair = lambda left, right: f'{plain(*left, 34)}<tspan class="faint"> | </tspan>{plain(*right, columns - 37)}'
     number = lambda key: f"{stats[key]:,}"
 
-    rows = [(f"abdalla@{USER}",)]  # a tuple is a section title
+    rows = [(f"Ex3cAbdalla@{USER}",)]  # a tuple is a section title
     rows += [plain(row[0], row[1].format(**stats)) if row else "" for row in CARD]
     rows += ["", ("Contact",)] + [plain(*row) for row in CONTACT]
     rows += [
