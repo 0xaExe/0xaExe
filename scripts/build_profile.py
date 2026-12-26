@@ -247,12 +247,12 @@ def card_svg(stats):
             info.append(f'<text xml:space="preserve" x="{x}" y="{y}">{row}</text>')
 
     art = (ROOT / "scripts/portrait.txt").read_text().splitlines()
-    top = 32 + (height - 32 - len(art) * 11) / 2 + 9
+    top = 32 + (height - 32 - len(art) * 7) / 2 + 6
     portrait = "".join(
-        f'<text xml:space="preserve" class="art in" x="22" y="{top + i * 11:.1f}" style="animation-delay:{i * 0.03:.2f}s">{escape(line)}</text>'
+        f'<text xml:space="preserve" class="art in" x="22" y="{top + i * 7:.1f}" style="animation-delay:{i * 0.03:.2f}s">{escape(line)}</text>'
         for i, line in enumerate(art) if line.strip()
     )
-    css = f".art{{font-size:11px;fill:{TEXT}}} .faint{{fill:#4a555e}}"
+    css = f".art{{font-size:7px;fill:{WHITE};stroke:{WHITE};stroke-width:.25}} .faint{{fill:#4a555e}}"
     return window(WIDTH, height, "neofetch", portrait + "".join(info), css)
 
 
