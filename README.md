@@ -6,8 +6,7 @@
 ## `ls ~/repos`
 
 <!-- repos:start -->
-<a href="https://github.com/0xaExe/claude-pentest-agent"><img src="assets/repo-claude-pentest-agent.svg" width="100%" alt="claude-pentest-agent: Claude Code plugin for authorized web-app pentesting and bug bounty: recon, testing, validation and reporting" /></a>
-<a href="https://github.com/0xaExe/silabs-poc"><img src="assets/repo-silabs-poc.svg" width="49%" alt="silabs-poc: Proof of concept." /></a>
+<a href="https://github.com/0xaExe/claude-pentest-agent"><img src="assets/repo-claude-pentest-agent.svg" width="49%" alt="claude-pentest-agent: Claude Code plugin for authorized web-app pentesting and bug bounty: recon, testing, validation and reporting" /></a>
 <a href="https://github.com/0xaExe/Dorki"><img src="assets/repo-Dorki.svg" width="49%" alt="Dorki: A simple, old-school Google dorking tool for the terminal." /></a>
 <a href="https://github.com/0xaExe/crazycurl"><img src="assets/repo-crazycurl.svg" width="49%" alt="crazycurl: A Bash script to automate downloading and sorting files from a list of URLs—even if the URLs are buried in noisy lines." /></a>
 <a href="https://github.com/0xaExe/dumpi"><img src="assets/repo-dumpi.svg" width="49%" alt="dumpi: A Bash script to check the validity of Google Maps API keys against multiple endpoints." /></a>
